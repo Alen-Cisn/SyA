@@ -29,11 +29,11 @@ from detector import Detector
 
 BASE = Path(__file__).resolve().parent
 ESTADO = BASE / "estado.json"        # PID y configuración del monitor en ejecución
-ERRORES = BASE / "monitor.err"       # salida de errores del proceso en segundo plano
+ERRORES = BASE / "logs" / "monitor.err"       # salida de errores del proceso en segundo plano
 DETENER = BASE / "detener.pedido"    # "stop" crea este archivo; el monitor lo ve y cierra limpio
 WINDOWS = os.name == "nt"
 DEFECTO = {"directorio": "laboratorio", "senuelo": "000_confidencial.txt",
-           "umbral": 5, "ventana": 10, "log": "log.txt"}
+           "umbral": 5, "ventana": 10, "log": "logs/log.txt"}
 
 
 # ============================================================ configuración
@@ -64,6 +64,7 @@ def cargar_config(args):
     if cfg["senuelo"].parent != cfg["directorio"]:
         sys.exit("Error: el señuelo debe estar dentro del directorio monitoreado.")
     cfg["umbral"], cfg["ventana"] = int(cfg["umbral"]), float(cfg["ventana"])
+    cfg["log"].parent.mkdir(parents=True, exist_ok=True)
     return cfg
 
 
@@ -162,6 +163,7 @@ def cmd_start(args):
         desligar = {"creationflags": subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP}
     else:         # nueva sesión (setsid): no recibe el cierre de la terminal
         desligar = {"start_new_session": True}
+    ERRORES.parent.mkdir(parents=True, exist_ok=True)
     with open(ERRORES, "a") as err:
         hijo = subprocess.Popen(comando, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                 stderr=err, **desligar)

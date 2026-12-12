@@ -38,6 +38,7 @@ Configuración en `config.json`; cualquier valor se puede sobrescribir:
 | `pruebas.py` | Pruebas automáticas del enunciado |
 | `systemd/sya-monitor.service` | Linux, opcional: servicio de usuario de systemd |
 | `windows/inicio_automatico.cmd` | Windows, opcional: inicio automático al iniciar sesión |
+| `logs/` | Registros de auditoría y errores del monitor. Se crea automáticamente. |
 
 ## Diferencias entre sistemas (todas en `monitor.py`)
 | Aspecto | Linux | Windows 11 |
