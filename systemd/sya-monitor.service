@@ -1,0 +1,21 @@
+# Servicio de usuario de systemd (alternativa al modo "start" con PID file).
+# Instalación:
+#   mkdir -p ~/.config/systemd/user
+#   cp systemd/sya-monitor.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user start sya-monitor      (iniciar)
+#   systemctl --user status sya-monitor     (estado)
+#   systemctl --user stop sya-monitor       (detener)
+#   systemctl --user enable sya-monitor     (inicio automático al iniciar sesión, opcional)
+# Ajustar las rutas si el proyecto no está en ~/projects/SyA.
+[Unit]
+Description=Monitor de detección temprana de ransomware (TP Seguridad y Auditoría)
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/SyA
+ExecStart=%h/projects/SyA/.venv/bin/python %h/projects/SyA/monitor.py run
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

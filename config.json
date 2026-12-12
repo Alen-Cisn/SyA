@@ -1,0 +1,7 @@
+{
+  "directorio": "laboratorio",
+  "senuelo": "000_confidencial.txt",
+  "umbral": 5,
+  "ventana": 10,
+  "log": "log.txt"
+}
